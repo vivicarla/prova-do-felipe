@@ -1,11 +1,44 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta de Clima</title>
+    <title>Clima</title>
 </head>
-<body>
 
+<body>
+    <h1>Buscador de Clima</h2>
+        <p>
+            <label for="cidade">Digite o nome da cidade:</label>
+            <input type="text" id="campoCidade">
+            <input type="text" id="temperatura" >
+            <input type="text" id="umidade" >
+            <input type="text" id="condicao" >
+          
+        <p>
+            <button onclick="buscar()">Buscar</button>
+
+            <script>
+
+
+                function buscar() {
+                    var cidade = document.getElementById("campoCidade").value
+                    var api = "2c6f6dbd182e4eb3b0591dbd646c41a6"
+                    fetch("https://api.openweathermap.org/data/2.5/weather?q=" + cidade + "&appid=" + api + "&units=metric&lang=pt_br", {
+                        method: "GET"
+                    })
+
+                        .then(response => response.json())
+                        .then(data => {
+                            console.log(data);
+                            document.getElementById('temperatura').value = data.main.temp || '';
+                            document.getElementById('condicao').value = data.main.weather[0].description || '';
+                            document.getElementById('umidade').value = data.main.humidity || '';
+                            document.getElementById('cidade').value = data.estado || '';
+                        })
+                };
+            </script>
 </body>
+
 </html>
